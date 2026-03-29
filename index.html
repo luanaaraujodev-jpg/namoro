@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenho uma pergunta...</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffe4e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #d63384;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #btn-sim {
+            background-color: #28a745;
+            color: white;
+        }
+
+        #btn-sim:hover {
+            transform: scale(1.1);
+        }
+
+        #btn-nao {
+            background-color: #dc3545;
+            color: white;
+            position: absolute; /* Necessário para ele fugir */
+            left: 110px; /* Posição inicial */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Quer namorar comigo? </h1>
+        <div class="buttons" id="area-botoes">
+          <button id= "btn-sim" onclick= "aceitou ()">SIM!</button>
+          <button id="btn-não" onmouseover="foge()" onclick="foge()">NÃO</button>
+        </div>
+    </div>
+    <script>
+      function aceitou(){
+        window.location.href= "https://www.youtube.com/watch?v=U8t7ZsXV7Bo&list=RDU8t7ZsXV7Bo&start_radio=1";
+      }
+      function foge() {
+        const btnNão= document.getElementById('btn-não');
+        const x= math.random() * (window.innerwidth - btnNão.offsetwidth);
+        const y= math.random() * (window.innerheight - btnNão.offsetHeight);
+        btnNão.style.position= 'fixed';
+        btnNão.style.left= X+'px';
+        btnNão.style.top= y + 'px';
+      }
+    </script>
+</body>
+</html>   
